@@ -24,7 +24,6 @@ import (
 	webmiddleware "github.com/antonybholmes/go-web/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/redis/go-redis/v9"
 
 	userdb "github.com/antonybholmes/go-users/db"
 	usersmiddleware "github.com/antonybholmes/go-users/middleware"
@@ -50,10 +49,6 @@ type (
 	}
 )
 
-var (
-	rdb *redis.Client
-)
-
 func initCaches(cfg *config.AppConfig) {
 	usercache.Init(time.Duration(cfg.Cache.Users.TTLmins)*time.Minute,
 		cfg.Cache.Users.MaxSize)
@@ -62,7 +57,7 @@ func initCaches(cfg *config.AppConfig) {
 		cfg.Cache.History.MaxSize)
 }
 
-func initDatabases(pool *pgxpool.Pool, cfg *config.AppConfig) {
+func initDatabases(pool *pgxpool.Pool) {
 	userdb.Init(pool)
 
 }
@@ -163,7 +158,7 @@ func main() {
 
 	initCaches(appconfig)
 
-	initDatabases(pool, appconfig)
+	initDatabases(pool)
 
 	ssmKeyStore := awsauth.NewSSMKeyStore(ssmEdbStore)
 
@@ -184,32 +179,11 @@ func main() {
 	registerAppRoutesV1(ctx,
 		router,
 		pool,
-
 		jwtUserMiddleWare,
-
 		claimsParser,
-
 		appconfig)
 
-	// Load cryptographic keys from the ./keys directory and register the JWKS route
-	// bundle, err := auth.LoadKeysFromDir(ctx, "./keys")
-	// if err != nil {
-	// 	log.Fatal().Msgf("load keys from dir: %v", err)
-	// }
-
-	//bundle := ssmKeyStore.LoadKeyBundle(ctx)
-
-	// if err := jwks.RegisterJWKSRoute(router, bundle.Store); err != nil {
-	// 	log.Fatal().Msgf("register JWKS route: %v", err)
-	// }
-
 	env.Info().Msgf("starting server on %s", appconfig.Server.Port)
-
-	// for _, route := range router.Routes() {
-	// 	fmt.Printf("%s %s\n", route.Method, route.Path)
-	// }
-
-	//router.Run(appconfig.Server.Port)
 
 	srv := &http.Server{
 		Addr:           appconfig.Server.Port,

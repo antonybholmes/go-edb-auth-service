@@ -28,10 +28,7 @@ type AppConfig struct {
 			DatabaseURL string `yaml:"-"`
 		} `yaml:"-"`
 	} `yaml:"-"`
-	CSRF struct {
-		Key            string   `yaml:"-"`
-		TrustedDomains []string `yaml:"domains"`
-	} `yaml:"csrf"`
+
 	Cors struct {
 		AllowOrigins     []string `yaml:"allowOrigins"`
 		AllowMethods     []string `yaml:"allowMethods"`
@@ -100,25 +97,6 @@ func Load(ctx context.Context,
 
 	cfg := loadYaml()
 
-	// AppUrl = cfg.App.URL
-	// AppDomain = cfg.App.Domain
-	// AppPort = cfg.App.Port
-	// TrustedProxies = cfg.App.TrustedProxies
-	// AllowOrigins = cfg.Cors.AllowOrigins
-	// AllowMethods = cfg.Cors.AllowMethods
-	// AllowHeaders = cfg.Cors.AllowHeaders
-	// AllowCredentials = cfg.Cors.AllowCredentials
-	// CorsMaxAge = time.Duration(cfg.Cors.MaxAge) * time.Second
-
-	//SessionName = cfg.Session.Name
-
-	// PasswordlessTokenTtlMins = time.Duration(cfg.Auth.PasswordlessTokenTtlMins) * time.Minute
-	// AccessTokenTtlMins = time.Duration(cfg.Auth.AccessTokenTtlMins) * time.Minute
-	// OtpTokenTtlMins = time.Duration(cfg.Auth.OtpTokenTtlMins) * time.Minute
-	// ShortTtlMins = time.Duration(cfg.Auth.ShortTtlMins) * time.Minute
-
-	cfg.CSRF.Key = os.Getenv("CSRF_SECRET_KEY")
-
 	ssmDbStore := aws.NewSSMStore(ssmClient, "/edb-db-server")
 	ssmDbSettingsStore := aws.NewSSMSettingsStore(ssmDbStore)
 
@@ -130,11 +108,3 @@ func Load(ctx context.Context,
 
 	return &cfg
 }
-
-// func Instance() *AppConfig {
-// 	once.Do(func() {
-// 		cfg = load()
-// 	})
-
-// 	return cfg
-// }
