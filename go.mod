@@ -10,17 +10,16 @@ replace github.com/antonybholmes/go-sys => ../go-sys
 
 require (
 	github.com/KimMachineGun/automemlimit v1.0.2
-	github.com/antonybholmes/go-sys v0.0.0-20261225235732-f3fe248be040
+	github.com/antonybholmes/go-sys v0.0.0-20261228033243-7a63d79851c9
 	github.com/antonybholmes/go-users v0.0.0-20261226013623-0f0ca26e2f9f
-	github.com/antonybholmes/go-web v0.0.0-20261225213113-f50b8107b052
+	github.com/antonybholmes/go-web v0.0.0-20261229041006-b42b09c7bd72
 	github.com/aws/aws-sdk-go-v2/config v1.34.3
 	github.com/aws/aws-sdk-go-v2/service/ssm v1.86.3
 	github.com/gin-contrib/cors v1.7.12
-	github.com/gin-gonic/gin v1.12.0
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/gin-gonic/gin v1.13.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/mattn/go-sqlite3 v1.14.55
-	github.com/redis/go-redis/v9 v9.24.1
-	github.com/rs/zerolog v1.35.1
+	github.com/rs/zerolog v1.36.0
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -49,10 +48,10 @@ require (
 	github.com/bytedance/sonic v1.16.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/cloudwego/base64x v0.1.7 // indirect
+	github.com/cloudwego/base64x v0.1.8 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.17 // indirect
 	github.com/gin-contrib/sessions v1.1.6 // indirect
-	github.com/gin-contrib/sse v1.2.1 // indirect
+	github.com/gin-contrib/sse v1.3.0 // indirect
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.6 // indirect
@@ -83,6 +82,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.67.0 // indirect
+	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/ugorji/go/codec v1.3.2 // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect

@@ -17,16 +17,15 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/antonybholmes/go-users/client"
-	"github.com/antonybholmes/go-users/middleware"
-	"github.com/antonybholmes/go-users/session"
 
+	userjwt "github.com/antonybholmes/go-users/jwt"
+	"github.com/antonybholmes/go-users/session"
 	"github.com/antonybholmes/go-web"
 	webmiddleware "github.com/antonybholmes/go-web/middleware"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
 	userdb "github.com/antonybholmes/go-users/db"
-	usersmiddleware "github.com/antonybholmes/go-users/middleware"
 
 	awsweb "github.com/antonybholmes/go-web/aws"
 
@@ -108,7 +107,7 @@ func registerAppRoutesV1(
 
 	jwtUserMiddleWare gin.HandlerFunc,
 
-	claimsParser *middleware.UserJWTParser,
+	claimsParser *userjwt.UserJWTParser,
 
 	appconfig *config.AppConfig) {
 
@@ -164,8 +163,8 @@ func main() {
 
 	key := ssmKeyStore.CurrrentKey(ctx)
 
-	claimsParser := usersmiddleware.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
-	jwtUserMiddleWare := usersmiddleware.UserJWTMiddleware(claimsParser)
+	claimsParser := userjwt.NewUserJWTParser(webmiddleware.NewJwtClaimsECDSAParser(key.PublicKey))
+	jwtUserMiddleWare := userjwt.UserJWTMiddleware(claimsParser)
 
 	router := gin.New()
 	router.RedirectTrailingSlash = false // Prevents 301 redirects that break CORS
